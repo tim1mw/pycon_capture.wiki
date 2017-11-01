@@ -1,8 +1,11 @@
 # PyCon Capture
 
-PyCon UK is a community and volunteer run conference. This extends to the videoing and uploading of videos of all the main conference sessions. In order to make life easier for the volunteers who have to record, process and upload the videos to YouTube we would like to write a tool which will automate much of the work involved in getting a raw conference video recorded using one of our vision mixers onto YouTube. The basic functions we'll need are:
+PyCon UK is a community and volunteer run conference. This extends to the videoing and uploading of videos of all the main conference sessions. In order to make life easier for the volunteers who have to record, process and upload the videos to YouTube we would like to write a tool which will automate much of the work involved in getting a raw conference video recorded using one of our vision mixers onto YouTube. Furthermore, having a recording system with an awareness of the conference schedule means that there will be less likelihood of a session not being recorded because somebody forgot to press record.
+
+The basic functions we'll need are:
 
 * Manage the live recording of conference videos, there will be a single laptop (or equivalent) per room which will be configured so that it "knows" which room it is in.
+* Automatic start up of the recording 10 minutes before the scheduled session start time if the recording isn't already running.
 * Have multiple recording profiles for different types of input (see the recording constraints below).
 * Import the conference schedule so that it is displayed on the recording laptop.
 * Provide a control so that the person operating the vision mixer can mark the actual start and end time of each talk.
@@ -16,6 +19,7 @@ In addition the "Nice to haves" are:
 * Ability to run the code on a Raspberry Pi so we can take advantage of the hardware AVC/H264 encoder.
 * Ability to transfer videos and metadata between copies of the software via resume-able upload or physical devices so that the YouTube upload process doesn't have to rely potentially intermittent venue network capabilities.
 * Scripts to automatically re-start connections to public wifi services which repeatedly disconnect for random reasons.
+* Vision Mixer Operator "check in" so that the software knows when somebody is present to manage the recording, with an alert being sent to a "manager" (Text message? Slack?) if nobody is there.
 
 To keep processing to a minimum, the raw video stream will need to be recorded with the following constraints:
 
